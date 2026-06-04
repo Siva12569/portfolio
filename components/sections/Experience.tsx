@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, MapPin, ExternalLink } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface ExperienceItem {
@@ -15,6 +15,7 @@ interface ExperienceItem {
   tags: string[];
   current?: boolean;
   international?: boolean;
+  gradient: string;
 }
 
 const experiences: ExperienceItem[] = [
@@ -26,6 +27,7 @@ const experiences: ExperienceItem[] = [
     location: "Hyderabad, India",
     type: "Full-time",
     current: true,
+    gradient: "from-blue-500 to-cyan-500",
     highlights: [
       "Leading end-to-end application development for enterprise clients",
       "Architecting and optimizing React-based front-end systems for performance",
@@ -41,6 +43,7 @@ const experiences: ExperienceItem[] = [
     period: "June 2024 – June 2025",
     location: "India",
     type: "Full-time",
+    gradient: "from-indigo-500 to-purple-500",
     highlights: [
       "Designed and built scalable full-stack applications for clients",
       "Implemented RESTful APIs and microservices architecture",
@@ -56,6 +59,7 @@ const experiences: ExperienceItem[] = [
     period: "June 2022 – January 2024",
     location: "India",
     type: "Full-time",
+    gradient: "from-green-500 to-emerald-500",
     highlights: [
       "Built and maintained large-scale enterprise applications",
       "Collaborated with cross-functional teams across multiple time zones",
@@ -72,6 +76,7 @@ const experiences: ExperienceItem[] = [
     location: "France",
     type: "Full-time",
     international: true,
+    gradient: "from-orange-500 to-red-500",
     highlights: [
       "Built interactive React dashboards for media analytics platforms",
       "Integrated Machine Learning APIs for content recommendation engines",
@@ -88,6 +93,7 @@ const experiences: ExperienceItem[] = [
     location: "France",
     type: "Full-time",
     international: true,
+    gradient: "from-pink-500 to-rose-500",
     highlights: [
       "Developed analytics dashboards using React and D3.js",
       "Built Node.js backend services for data processing pipelines",
@@ -103,6 +109,7 @@ const experiences: ExperienceItem[] = [
     period: "June 2016 – July 2019",
     location: "India",
     type: "Full-time",
+    gradient: "from-teal-500 to-cyan-500",
     highlights: [
       "Developed IoT monitoring systems and data pipeline solutions",
       "Built React dashboards for real-time sensor data visualization",
@@ -114,9 +121,43 @@ const experiences: ExperienceItem[] = [
 ];
 
 export function Experience() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6 },
+    },
+  };
+
   return (
-    <section id="experience" className="section-padding relative">
-      <div className="container-max">
+    <section id="experience" className="relative section-padding bg-gradient-to-b from-white via-blue-50/30 to-white overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <motion.div
+          animate={{ y: [0, 40, 0], x: [0, -30, 0] }}
+          transition={{ duration: 20, repeat: Infinity }}
+          className="absolute top-40 -right-32 w-80 h-80 bg-gradient-to-br from-blue-300/20 to-indigo-300/10 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{ y: [0, -40, 0], x: [0, 30, 0] }}
+          transition={{ duration: 22, repeat: Infinity }}
+          className="absolute -bottom-32 -left-32 w-96 h-96 bg-gradient-to-br from-purple-300/20 to-pink-300/10 rounded-full blur-3xl"
+        />
+      </div>
+
+      <div className="container-max relative">
         <SectionHeading
           badge="Work History"
           title="My Professional"
@@ -124,112 +165,154 @@ export function Experience() {
           description="8+ years across startups, enterprises, and international companies in India and France."
         />
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-px hidden sm:block">
-            <div className="h-full timeline-line opacity-30" />
+        {/* Two-Sided Timeline Layout */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="relative"
+        >
+          {/* Center Timeline Line */}
+          <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5">
+            <div className="h-full bg-gradient-to-b from-transparent via-blue-300/40 to-transparent" />
           </div>
 
-          <div className="space-y-8">
-            {experiences.map((exp, i) => (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative sm:pl-20"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-[26px] top-6 hidden sm:flex">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 + 0.2, type: "spring" }}
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                      exp.current
-                        ? "bg-brand-500 border-brand-500 shadow-lg shadow-brand-500/30"
-                        : "bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-600"
-                    }`}
-                  >
-                    {exp.current && (
-                      <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                    )}
-                  </motion.div>
-                </div>
+          <div className="space-y-12 lg:space-y-16">
+            {experiences.map((exp, i) => {
+              const isEven = i % 2 === 0;
 
-                {/* Card */}
+              return (
                 <motion.div
-                  whileHover={{ y: -2, scale: 1.01 }}
-                  className="glass-card p-6 group"
+                  key={exp.id}
+                  variants={itemVariants}
+                  className={`relative flex items-center ${
+                    isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+                  }`}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-bold text-lg text-gray-900 dark:text-white">
-                          {exp.company}
-                        </h3>
-                        {exp.current && (
-                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-green-100 dark:bg-green-950/50 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/50">
-                            Current
-                          </span>
-                        )}
-                        {exp.international && (
-                          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-950/50 text-accent-700 dark:text-accent-400 border border-accent-200 dark:border-accent-800/50">
-                            🌍 International
-                          </span>
-                        )}
+                  {/* Left/Right Content */}
+                  <div className="w-full lg:w-1/2 px-0 lg:px-8">
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      className="group relative"
+                    >
+                      {/* Gradient Background Glow */}
+                      <div
+                        className={`absolute -inset-1 rounded-3xl bg-gradient-to-br ${exp.gradient} opacity-0 group-hover:opacity-20 blur-2xl transition-all duration-500`}
+                      />
+
+                      {/* Card */}
+                      <div className="relative bg-white border border-gray-200 p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+                        {/* Top Gradient Bar */}
+                        <div
+                          className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${exp.gradient}`}
+                        />
+
+                        {/* Header */}
+                        <div className="mb-5">
+                          <div className="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                              <h3 className="font-bold text-xl text-gray-900">
+                                {exp.company}
+                              </h3>
+                              <p className={`font-semibold text-base mt-1 bg-gradient-to-r ${exp.gradient} bg-clip-text text-transparent`}>
+                                {exp.role}
+                              </p>
+                            </div>
+                            <div className="flex gap-2 flex-wrap justify-end">
+                              {exp.current && (
+                                <motion.span
+                                  animate={{ scale: [1, 1.05, 1] }}
+                                  transition={{ duration: 2, repeat: Infinity }}
+                                  className="px-3 py-1 text-xs font-bold rounded-full bg-green-100 text-green-700 border border-green-300"
+                                >
+                                  Current
+                                </motion.span>
+                              )}
+                              {exp.international && (
+                                <span className="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 border border-indigo-300">
+                                  🌍 International
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Meta Info */}
+                          <div className="space-y-1 text-sm text-gray-600">
+                            <div className="flex items-center gap-2">
+                              <Calendar size={14} className={`text-transparent bg-gradient-to-r ${exp.gradient} bg-clip-text`} />
+                              <span>{exp.period}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <MapPin size={14} className={`text-transparent bg-gradient-to-r ${exp.gradient} bg-clip-text`} />
+                              <span>{exp.location}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Highlights */}
+                        <div className="space-y-2.5 mb-6">
+                          {exp.highlights.map((highlight, j) => (
+                            <motion.div
+                              key={j}
+                              initial={{ opacity: 0, x: -10 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true }}
+                              transition={{ delay: j * 0.05 }}
+                              className="flex items-start gap-3"
+                            >
+                              <div
+                                className={`w-2 h-2 rounded-full mt-2 shrink-0 bg-gradient-to-r ${exp.gradient}`}
+                              />
+                              <p className="text-sm text-gray-700 leading-relaxed">
+                                {highlight}
+                              </p>
+                            </motion.div>
+                          ))}
+                        </div>
+
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-200">
+                          {exp.tags.map((tag, idx) => (
+                            <motion.span
+                              key={tag}
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              whileInView={{ opacity: 1, scale: 1 }}
+                              viewport={{ once: true }}
+                              transition={{ delay: idx * 0.03 }}
+                              className={`px-3 py-1 text-xs font-semibold rounded-lg bg-gradient-to-r ${exp.gradient} bg-opacity-10 text-gray-700 border border-gray-200 hover:border-gray-300 transition-colors`}
+                            >
+                              {tag}
+                            </motion.span>
+                          ))}
+                        </div>
                       </div>
-                      <p className="text-brand-600 dark:text-brand-400 font-semibold mt-0.5">
-                        {exp.role}
-                      </p>
-                    </div>
-                    <div className="text-right text-sm text-gray-500 dark:text-gray-400 space-y-1 shrink-0">
-                      <div className="flex items-center gap-1 justify-end">
-                        <Calendar size={13} />
-                        <span>{exp.period}</span>
-                      </div>
-                      <div className="flex items-center gap-1 justify-end">
-                        <MapPin size={13} />
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
+                    </motion.div>
                   </div>
 
-                  {/* Highlights */}
-                  <ul className="space-y-2 mb-4">
-                    {exp.highlights.map((highlight, j) => (
-                      <motion.li
-                        key={j}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: j * 0.05 }}
-                        className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 shrink-0" />
-                        {highlight}
-                      </motion.li>
-                    ))}
-                  </ul>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {exp.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800/50 text-gray-600 dark:text-gray-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Center Timeline Dot */}
+                  <div className="hidden lg:flex justify-center items-center w-0 relative">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2, type: "spring" }}
+                      className={`w-6 h-6 rounded-full border-4 border-white bg-gradient-to-br ${exp.gradient} shadow-lg relative z-10`}
+                    >
+                      {exp.current && (
+                        <motion.div
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                          className="absolute inset-0 rounded-full border-2 border-current opacity-50"
+                        />
+                      )}
+                    </motion.div>
                   </div>
                 </motion.div>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

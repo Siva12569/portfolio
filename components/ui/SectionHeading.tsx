@@ -31,26 +31,42 @@ export function SectionHeading({
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800/50 mb-4 ${centered ? "mx-auto" : ""}`}
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-50 border border-blue-200 text-blue-700 mb-4 ${centered ? "mx-auto" : ""}`}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
+          <motion.span
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-2 h-2 rounded-full bg-blue-600"
+          />
           {badge}
         </motion.div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+      <motion.h2 
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.1, duration: 0.6 }}
+        className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 mb-4 leading-tight"
+      >
         {title}{" "}
         {titleHighlight && (
-          <span className="gradient-text">{titleHighlight}</span>
+          <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            {titleHighlight}
+          </span>
         )}
-      </h2>
+      </motion.h2>
       {description && (
-        <p
-          className={`text-lg text-gray-500 dark:text-gray-400 max-w-2xl ${
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className={`text-lg text-gray-600 max-w-3xl font-medium ${
             centered ? "mx-auto" : ""
           }`}
         >
           {description}
-        </p>
+        </motion.p>
       )}
     </motion.div>
   );

@@ -14,12 +14,12 @@ import {
 } from "lucide-react";
 
 const floatingTechIcons = [
-  { label: "React", color: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20", x: "-5%", y: "20%", delay: 0 },
-  { label: "Node.js", color: "bg-green-500/10 text-green-500 border-green-500/20", x: "88%", y: "15%", delay: 0.3 },
-  { label: "TypeScript", color: "bg-blue-500/10 text-blue-500 border-blue-500/20", x: "-8%", y: "60%", delay: 0.6 },
-  { label: "Python", color: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20", x: "90%", y: "55%", delay: 0.9 },
-  { label: "MongoDB", color: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20", x: "5%", y: "85%", delay: 1.2 },
-  { label: "Docker", color: "bg-sky-500/10 text-sky-500 border-sky-500/20", x: "80%", y: "82%", delay: 1.5 },
+  { label: "React", icon: "⚛️", x: "-8%", y: "15%", delay: 0 },
+  { label: "Node.js", icon: "🟢", x: "92%", y: "10%", delay: 0.2 },
+  { label: "TypeScript", icon: "📘", x: "-5%", y: "65%", delay: 0.4 },
+  { label: "Python", icon: "🐍", x: "88%", y: "60%", delay: 0.6 },
+  { label: "MongoDB", icon: "🍃", x: "8%", y: "88%", delay: 0.8 },
+  { label: "Docker", icon: "🐳", x: "85%", y: "85%", delay: 1.0 },
 ];
 
 export function Hero() {
@@ -28,22 +28,43 @@ export function Hero() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8 },
+    },
+  };
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-gradient-to-br from-white via-blue-50/50 to-indigo-50/30"
     >
-      {/* Animated background grid */}
+      {/* Animated gradient background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Grid pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
       </div>
 
-      {/* Animated gradient orbs */}
+      {/* Animated orbs */}
       <motion.div
-        className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-gradient-to-br from-brand-500/30 via-transparent to-transparent dark:from-brand-500/15 rounded-full blur-3xl"
+        className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-gradient-to-br from-blue-300/30 via-transparent to-transparent rounded-full blur-3xl"
         animate={{
+          y: [0, 100, 0],
           x: [0, 50, 0],
-          y: [0, 30, 0],
         }}
         transition={{
           duration: 20,
@@ -52,10 +73,10 @@ export function Hero() {
         }}
       />
       <motion.div
-        className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-gradient-to-tl from-accent-500/30 via-transparent to-transparent dark:from-accent-500/15 rounded-full blur-3xl"
+        className="absolute -bottom-32 -right-32 w-[700px] h-[700px] bg-gradient-to-tl from-indigo-300/20 via-purple-300/20 to-transparent rounded-full blur-3xl"
         animate={{
+          y: [0, -80, 0],
           x: [0, -50, 0],
-          y: [0, -30, 0],
         }}
         transition={{
           duration: 25,
@@ -64,255 +85,282 @@ export function Hero() {
         }}
       />
 
-      {/* Floating tech badges with enhanced styling */}
-      {floatingTechIcons.map(({ label, color, x, y, delay }) => (
+      {/* Floating tech icons with emoji */}
+      {floatingTechIcons.map(({ label, icon, x, y, delay }) => (
         <motion.div
           key={label}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: delay + 1, duration: 0.5 }}
+          transition={{ delay: delay + 0.5, duration: 0.6, type: "spring" }}
           style={{ left: x, top: y }}
-          className={`absolute hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border backdrop-blur-md hover:scale-110 transition-transform duration-300 cursor-default ${color}`}
+          className="absolute hidden lg:flex items-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold border border-gray-200/80 bg-white/60 backdrop-blur-lg shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 cursor-default"
         >
-          <motion.span
-            animate={{ y: [0, -10, 0] }}
+          <span className="text-lg">{icon}</span>
+          <span className="text-gray-800">{label}</span>
+          <motion.div
+            animate={{ scale: [1, 1.2, 1] }}
             transition={{
-              duration: 4,
+              duration: 3,
               repeat: Infinity,
               delay: delay,
-              ease: "easeInOut",
             }}
-          >
-            {label}
-          </motion.span>
+            className="w-1 h-1 rounded-full bg-blue-500"
+          />
         </motion.div>
       ))}
 
-      <div className="relative z-10 container-max px-4 sm:px-6 lg:px-8 text-center">
-        {/* Status Badge with pulse */}
+      <div className="relative z-10 container-max px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full text-sm font-medium bg-gradient-to-r from-green-50/80 to-emerald-50/80 dark:from-green-950/50 dark:to-emerald-950/50 text-green-700 dark:text-green-300 border border-green-200/50 dark:border-green-800/50 backdrop-blur-sm hover:scale-105 transition-transform mb-6"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-center max-w-4xl mx-auto"
         >
-          <motion.span
-            className="w-2.5 h-2.5 rounded-full bg-green-500"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-          Available for opportunities
-        </motion.div>
-
-        {/* Name with gradient */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mb-6"
-        >
-          <h1 className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">
-            Hi, I&apos;m{" "}
-            <span className="relative inline-block">
-              <span className="absolute inset-0 blur-lg bg-gradient-to-r from-brand-500 via-purple-500 to-pink-500 opacity-30"></span>
-              <span className="relative gradient-text">Shiva Mottu</span>
-            </span>
-          </h1>
-        </motion.div>
-
-        {/* Animated title with better styling */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-600 dark:text-gray-300 mb-6 h-12 flex items-center justify-center"
-        >
-          <span className="px-6 py-2 rounded-xl bg-gradient-to-r from-brand-500/10 to-accent-500/10 dark:from-brand-500/5 dark:to-accent-500/5 border border-brand-500/20 dark:border-brand-500/10">
-            <TypeAnimation
-              sequence={[
-                "Senior Software Engineer",
-                2000,
-                "Full Stack Developer",
-                2000,
-                "React & Node.js Expert",
-                2000,
-                "Microservices Architect",
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="text-brand-600 dark:text-brand-400"
-            />
-          </span>
-        </motion.div>
-
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="text-base sm:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed"
-        >
-          Building scalable web applications, microservices, and modern user experiences for over 8 years.
-        </motion.p>
-
-        {/* Location info with icons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-10"
-        >
-          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100/50 dark:bg-gray-800/50 backdrop-blur-sm">
-            <MapPin size={14} className="text-brand-500" />
-            <span>Telangana, India</span>
-          </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100/50 dark:bg-gray-800/50 backdrop-blur-sm">
-            <Briefcase size={14} className="text-accent-500" />
-            <span>8+ Years Experience</span>
-          </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100/50 dark:bg-gray-800/50 backdrop-blur-sm">
-            <Sparkles size={14} className="text-amber-500" />
-            <span>Always Learning</span>
-          </div>
-        </motion.div>
-
-        {/* CTA Buttons with enhanced styling */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 flex-wrap"
-        >
-          <motion.a
-            href="/resume.pdf"
-            download
-            className="group relative px-8 py-4 text-base font-semibold rounded-xl text-white overflow-hidden"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-600 to-brand-700 group-hover:from-brand-700 group-hover:to-brand-800 transition-all duration-300" />
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-brand-400 to-accent-400 blur transition-opacity duration-300" />
-            <div className="relative flex items-center gap-2 justify-center">
-              <Download size={18} />
-              Download Resume
-            </div>
-          </motion.a>
-
-          <motion.button
-            onClick={() => scrollTo("#contact")}
-            className="group relative px-8 py-4 text-base font-semibold rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white overflow-hidden bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white dark:via-gray-800 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="relative flex items-center gap-2">
-              <Mail size={18} />
-              Contact Me
-            </div>
-          </motion.button>
-
-          <motion.button
-            onClick={() => scrollTo("#projects")}
-            className="group relative px-8 py-4 text-base font-semibold rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white overflow-hidden bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white dark:via-gray-800 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="relative flex items-center gap-2">
-              View Projects
-            </div>
-          </motion.button>
-        </motion.div>
-
-        {/* Social links with enhanced styling */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="flex items-center justify-center gap-4 mb-16"
-        >
-          {[
-            { icon: Github, href: "https://github.com/shivamottu", label: "GitHub" },
-            { icon: Linkedin, href: "https://linkedin.com/in/shivamottu", label: "LinkedIn" },
-            { icon: Mail, href: "mailto:shivamottu@gmail.com", label: "Email" },
-          ].map(({ icon: Icon, href, label }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="group relative w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden"
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-100 dark:from-gray-800 to-gray-200 dark:to-gray-900 group-hover:from-brand-500/20 dark:group-hover:from-brand-500/10 transition-colors duration-300" />
-              <div className="absolute inset-0 border border-gray-200 dark:border-gray-700 group-hover:border-brand-500/50 dark:group-hover:border-brand-500/30 transition-colors duration-300 rounded-xl" />
-              <Icon size={20} className="relative text-gray-600 dark:text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors duration-300" />
-            </motion.a>
-          ))}
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.button
-          onClick={() => scrollTo("#about")}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600 hover:text-brand-500 dark:hover:text-brand-400 transition-colors"
-          aria-label="Scroll down"
-        >
-          <span className="text-xs font-medium uppercase tracking-widest">Scroll</span>
+          {/* Status Badge */}
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-gradient-to-r from-green-100 to-emerald-100 text-green-700 border border-green-300 backdrop-blur-sm mb-8 shadow-lg hover:shadow-xl transition-all hover:scale-105"
           >
-            <ArrowDown size={18} />
+            <motion.span
+              className="w-2.5 h-2.5 rounded-full bg-green-500 shadow-lg shadow-green-500/50"
+              animate={{ scale: [1, 1.3, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <span>Open to Opportunities</span>
           </motion.div>
-        </motion.button>
+
+          {/* Main Heading - Stylish */}
+          <motion.div variants={itemVariants} className="mb-8">
+            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black text-gray-900 mb-4 tracking-tight leading-tight">
+              Hi, I&apos;m{" "}
+              <motion.span
+                className="inline-block"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8, duration: 0.8 }}
+              >
+                <span className="relative">
+                  <motion.span
+                    className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 blur-2xl opacity-30"
+                    animate={{ opacity: [0.2, 0.4, 0.2] }}
+                    transition={{ duration: 4, repeat: Infinity }}
+                  />
+                  <span className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                    Shiva Mottu
+                  </span>
+                </span>
+              </motion.span>
+            </h1>
+          </motion.div>
+
+          {/* Animated Role - Enhanced */}
+          <motion.div
+            variants={itemVariants}
+            className="mb-8 h-16 flex items-center justify-center"
+          >
+            <div className="relative px-8 py-4 rounded-2xl border-2 border-transparent bg-gradient-to-r from-blue-50 to-indigo-50 backdrop-blur-xl shadow-xl">
+              {/* Animated border gradient */}
+              <motion.div
+                className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 opacity-0 group-hover:opacity-20 blur"
+                animate={{ opacity: [0.1, 0.3, 0.1] }}
+                transition={{ duration: 3, repeat: Infinity }}
+              />
+              <div className="relative">
+                <TypeAnimation
+                  sequence={[
+                    "Senior Software Engineer",
+                    2500,
+                    "Full Stack Developer",
+                    2500,
+                    "React & Node.js Specialist",
+                    2500,
+                    "System Architect",
+                    2500,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                  className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Tagline */}
+          <motion.p
+            variants={itemVariants}
+            className="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto mb-6 leading-relaxed font-medium"
+          >
+            Building scalable, high-performance applications with clean code and user-centric design. 8+ years of crafting solutions that matter.
+          </motion.p>
+
+          {/* Info Cards */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12 flex-wrap"
+          >
+            {[
+              { icon: MapPin, label: "Telangana, India", color: "from-blue-500 to-cyan-500" },
+              { icon: Briefcase, label: "8+ Years Experience", color: "from-indigo-500 to-blue-500" },
+              { icon: Sparkles, label: "Always Learning", color: "from-purple-500 to-pink-500" },
+            ].map(({ icon: Icon, label, color }, idx) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.2 + idx * 0.1 }}
+                className={`flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r ${color} bg-opacity-10 border border-gray-200 backdrop-blur-sm shadow-md hover:shadow-lg transition-all hover:scale-105`}
+              >
+                <Icon size={18} className={`text-transparent bg-gradient-to-r ${color} bg-clip-text`} />
+                <span className="text-sm font-semibold text-gray-800">{label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* CTA Buttons - Premium Style */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 flex-wrap"
+          >
+            <motion.a
+              href="/resume.pdf"
+              download
+              whileHover={{ scale: 1.08, y: -4 }}
+              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 text-base font-bold rounded-2xl text-white overflow-hidden shadow-xl hover:shadow-2xl transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 group-hover:from-blue-700 group-hover:via-indigo-700 group-hover:to-purple-700 transition-all duration-300" />
+              <motion.div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-blue-400 to-purple-400 blur-xl transition-opacity duration-300"
+                animate={{ opacity: [0, 0.1, 0] }}
+                transition={{ duration: 3, repeat: Infinity }}
+              />
+              <div className="relative flex items-center gap-2 justify-center">
+                <Download size={20} />
+                <span>Download Resume</span>
+              </div>
+            </motion.a>
+
+            <motion.button
+              onClick={() => scrollTo("#projects")}
+              whileHover={{ scale: 1.08, y: -4 }}
+              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 text-base font-bold rounded-2xl text-gray-900 overflow-hidden border-2 border-gray-900 hover:border-indigo-600 shadow-lg hover:shadow-xl transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-indigo-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative">View My Projects</div>
+            </motion.button>
+
+            <motion.button
+              onClick={() => scrollTo("#contact")}
+              whileHover={{ scale: 1.08, y: -4 }}
+              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 text-base font-bold rounded-2xl bg-white text-gray-900 border-2 border-gray-200 hover:border-indigo-300 shadow-lg hover:shadow-xl transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
+              <div className="relative flex items-center gap-2">
+                <Mail size={20} />
+                <span>Get in Touch</span>
+              </div>
+            </motion.button>
+          </motion.div>
+
+          {/* Social Links - Enhanced */}
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center justify-center gap-3 mb-16"
+          >
+            {[
+              { icon: Github, href: "https://github.com/shivamottu", label: "GitHub", color: "from-gray-700 to-gray-900" },
+              { icon: Linkedin, href: "https://linkedin.com/in/shivamottu", label: "LinkedIn", color: "from-blue-600 to-blue-800" },
+              { icon: Mail, href: "mailto:shivamottu@gmail.com", label: "Email", color: "from-red-500 to-pink-600" },
+            ].map(({ icon: Icon, href, label, color }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                whileHover={{ scale: 1.15, y: -6 }}
+                whileTap={{ scale: 0.9 }}
+                className="group relative w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden shadow-lg hover:shadow-2xl transition-all"
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${color}`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <Icon size={24} className="relative text-white transition-transform group-hover:scale-110" />
+              </motion.a>
+            ))}
+          </motion.div>
+
+          {/* Scroll Indicator */}
+          <motion.button
+            onClick={() => scrollTo("#about")}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+            className="flex flex-col items-center gap-2 text-gray-500 hover:text-blue-600 transition-colors"
+            aria-label="Scroll down"
+          >
+            <span className="text-xs font-bold uppercase tracking-widest">Explore</span>
+            <motion.div
+              animate={{ y: [0, 10, 0], scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="text-blue-600"
+            >
+              <ArrowDown size={24} strokeWidth={3} />
+            </motion.div>
+          </motion.button>
+        </motion.div>
       </div>
 
-      {/* Developer code window - Enhanced */}
+      {/* Code Window - Premium Style */}
       <motion.div
-        initial={{ opacity: 0, x: 100 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block"
+        initial={{ opacity: 0, x: 100, y: 50 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+        className="absolute right-8 bottom-20 hidden xl:block"
       >
-        <div className="relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-500/20 to-accent-500/20 blur-2xl rounded-2xl" />
-          <div className="relative w-80 glass-card p-5 shadow-2xl border border-white/20 dark:border-gray-700/50">
-            <div className="flex items-center gap-2 mb-4">
+        <motion.div
+          animate={{ y: [0, 20, 0] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="relative"
+        >
+          {/* Glow effect */}
+          <div className="absolute -inset-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity" />
+
+          {/* Code card */}
+          <div className="relative w-96 bg-gradient-to-br from-gray-900 to-gray-950 backdrop-blur-xl p-6 shadow-2xl border border-gray-800 rounded-2xl overflow-hidden">
+            {/* Top bar */}
+            <div className="flex items-center gap-2 mb-5 pb-4 border-b border-gray-700">
               <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-400" />
-                <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                <div className="w-3 h-3 rounded-full bg-green-400" />
+                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                <div className="w-3 h-3 rounded-full bg-green-500" />
               </div>
-              <span className="ml-auto text-xs text-gray-400 font-mono">portfolio.tsx</span>
+              <span className="ml-auto text-xs text-gray-400 font-mono">SeniorSWE.js</span>
             </div>
-            <div className="font-mono text-xs space-y-1.5 text-left">
-              <p><span className="text-accent-400">const</span> <span className="text-blue-400">engineer</span> = {"{"}</p>
-              <p className="pl-4"><span className="text-green-400">name</span>: <span className="text-yellow-400">&quot;Shiva Mottu&quot;</span>,</p>
-              <p className="pl-4"><span className="text-green-400">role</span>: <span className="text-yellow-400">&quot;Senior SWE&quot;</span>,</p>
-              <p className="pl-4"><span className="text-green-400">experience</span>: <span className="text-orange-400">8</span>,</p>
-              <p className="pl-4"><span className="text-green-400">skills</span>: [</p>
-              <p className="pl-8"><span className="text-yellow-400">&quot;React&quot;</span>, <span className="text-yellow-400">&quot;Node.js&quot;</span>,</p>
-              <p className="pl-8"><span className="text-yellow-400">&quot;TypeScript&quot;</span>, <span className="text-yellow-400">&quot;AWS&quot;</span></p>
+
+            {/* Code */}
+            <div className="font-mono text-sm space-y-1.5 text-left">
+              <p><span className="text-purple-400">const</span> <span className="text-blue-300">me</span> = {`{`}</p>
+              <p className="pl-4"><span className="text-green-400">name</span>: <span className="text-amber-300">&quot;Shiva Mottu&quot;</span>,</p>
+              <p className="pl-4"><span className="text-green-400">role</span>: <span className="text-amber-300">&quot;Senior Software Engineer&quot;</span>,</p>
+              <p className="pl-4"><span className="text-green-400">expertise</span>: [</p>
+              <p className="pl-8"><span className="text-amber-300">&quot;React&quot;</span>, <span className="text-amber-300">&quot;Node.js&quot;</span>,</p>
+              <p className="pl-8"><span className="text-amber-300">&quot;TypeScript&quot;</span>, <span className="text-amber-300">&quot;AWS&quot;</span></p>
               <p className="pl-4">],</p>
-              <p className="pl-4"><span className="text-green-400">available</span>: <span className="text-green-400">true</span></p>
-              <p>{"}"}</p>
+              <p className="pl-4"><span className="text-green-400">passionate</span>: <span className="text-green-400">true</span></p>
+              <p>{`}`}</p>
               <motion.p
                 animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-                className="text-brand-400"
+                transition={{ duration: 1.2, repeat: Infinity }}
+                className="text-cyan-400 font-bold"
               >
-                ▋
+                ▊
               </motion.p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </section>
   );

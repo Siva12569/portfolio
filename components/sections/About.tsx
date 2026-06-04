@@ -9,7 +9,6 @@ import {
   Award,
   TrendingUp,
   Lightbulb,
-  Target,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
@@ -19,42 +18,42 @@ const highlights = [
     icon: Code2,
     title: "Full Stack Expert",
     description:
-      "Deep expertise in React, Node.js, TypeScript, and modern web technologies across the full stack.",
+      "Deep expertise in React, Node.js, TypeScript, and modern web technologies.",
     color: "from-blue-500 to-cyan-500",
   },
   {
     icon: Globe,
     title: "International Experience",
     description:
-      "Worked in France with Paris Media One and MSA France, delivering high-quality software on an international stage.",
+      "Delivered enterprise solutions across India and France at scale.",
     color: "from-purple-500 to-pink-500",
   },
   {
     icon: Zap,
-    title: "Performance Optimizer",
+    title: "Performance Driven",
     description:
-      "Proven track record of optimizing applications for speed, scalability, and user experience.",
+      "Optimized systems achieving 60%+ performance gains and handling millions of events.",
     color: "from-orange-500 to-yellow-500",
   },
   {
     icon: Users,
-    title: "Team Leader",
+    title: "Tech Leader",
     description:
-      "Experienced in mentoring developers, leading sprints, and delivering client-focused solutions.",
+      "Mentored teams, led architectural decisions, and shipped products end-to-end.",
     color: "from-green-500 to-emerald-500",
   },
   {
     icon: Lightbulb,
-    title: "Problem Solver",
+    title: "Innovator",
     description:
-      "Creative approach to solving complex technical challenges with elegant, maintainable solutions.",
+      "Built AI-powered dashboards, ML integrations, and real-time analytics systems.",
     color: "from-indigo-500 to-purple-500",
   },
   {
-    icon: Target,
-    title: "Goal-Oriented",
+    icon: TrendingUp,
+    title: "Results-Driven",
     description:
-      "Focused on delivering measurable business value and exceeding stakeholder expectations.",
+      "Delivered 40% faster CI/CD pipelines and scaled systems for millions of users.",
     color: "from-rose-500 to-pink-500",
   },
 ];
@@ -88,11 +87,19 @@ const itemVariants = {
 
 export function About() {
   return (
-    <section id="about" className="relative section-padding overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-500/10 dark:bg-brand-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-accent-500/10 dark:bg-accent-500/5 rounded-full blur-3xl" />
+    <section id="about" className="relative section-padding overflow-hidden bg-gradient-to-b from-white via-blue-50/30 to-white">
+      {/* Animated Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <motion.div
+          animate={{ y: [0, 50, 0], x: [0, 30, 0] }}
+          transition={{ duration: 18, repeat: Infinity }}
+          className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-300/20 to-cyan-300/10 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{ y: [0, -50, 0], x: [0, -30, 0] }}
+          transition={{ duration: 20, repeat: Infinity }}
+          className="absolute bottom-1/4 right-0 w-80 h-80 bg-gradient-to-br from-indigo-300/20 to-purple-300/10 rounded-full blur-3xl"
+        />
       </div>
 
       <div className="container-max relative">
@@ -100,7 +107,7 @@ export function About() {
           badge="About Me"
           title="Passionate about"
           titleHighlight="building great software"
-          description="Self-motivated and result-driven engineer with a knack for designing systems that scale."
+          description="Senior engineer with 8+ years crafting scalable, high-performance solutions that drive real business impact."
         />
 
         {/* Stats Grid - Enhanced */}
@@ -109,9 +116,9 @@ export function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
         >
-          {stats.map((stat, i) => (
+          {stats.map((stat) => (
             <motion.div key={stat.label} variants={itemVariants}>
               <AnimatedCounter
                 end={stat.end}
@@ -123,76 +130,103 @@ export function About() {
           ))}
         </motion.div>
 
-        {/* Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          {/* Left - Bio */}
+        {/* Main Content - Two Column */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start mb-16">
+          {/* Left - Bio with Enhanced Styling */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-500/5 to-accent-500/5 dark:from-brand-500/3 dark:to-accent-500/3 rounded-2xl blur-xl" />
+            {/* Subtle background glow */}
+            <div className="absolute -inset-8 bg-gradient-to-r from-blue-100/30 via-indigo-100/20 to-transparent rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            
             <div className="relative">
-              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-                Building for impact, one line at a time
-              </h3>
-              <div className="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-                <p>
+              <motion.h3 
+                className="text-4xl font-bold text-gray-900 mb-8 leading-tight"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+              >
+                Building software that{" "}
+                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  scales & inspires
+                </span>
+              </motion.h3>
+              
+              <div className="space-y-6 text-gray-700 leading-relaxed">
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 }}
+                  className="text-lg"
+                >
                   I&apos;m a{" "}
-                  <span className="text-gray-900 dark:text-white font-semibold">
+                  <span className="text-gray-900 font-bold">
                     Senior Software Engineer
                   </span>{" "}
-                  with over 8 years of experience designing, developing, and
-                  optimizing full-stack applications. My passion lies in building
-                  software that makes a real difference.
-                </p>
-                <p>
-                  I specialize in{" "}
-                  <span className="text-brand-600 dark:text-brand-400 font-medium">
-                    React, Node.js, microservices architecture
+                  with 8+ years of hands-on experience building enterprise-grade applications that solve real business challenges.
+                </motion.p>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 }}
+                  className="text-lg"
+                >
+                  My expertise spans{" "}
+                  <span className="font-semibold text-blue-700">
+                    React, Node.js, TypeScript, and cloud infrastructure
                   </span>
-                  , and performance optimization. Whether it&apos;s a real-time
-                  analytics dashboard or a scalable API gateway, I approach every
-                  problem with precision and craftsmanship.
-                </p>
-                <p>
-                  Having worked internationally in{" "}
-                  <span className="text-accent-600 dark:text-accent-400 font-medium">
-                    France
+                  . I&apos;ve led performance optimization initiatives, built scalable systems handling millions of events, and shipped products across startups and enterprises.
+                </motion.p>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 }}
+                  className="text-lg"
+                >
+                  Beyond code, I mentor engineers, architect solutions, and thrive in collaborative environments. My international experience across{" "}
+                  <span className="font-semibold text-indigo-700">
+                    India and France
                   </span>{" "}
-                  and across India, I bring a global perspective to engineering
-                  challenges. I love mentoring developers, leading architectural
-                  decisions, and continuously evolving my skill set.
-                </p>
+                  brings diverse perspectives to every challenge I tackle.
+                </motion.p>
               </div>
 
+              {/* Skills Tags */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="mt-8 flex flex-wrap gap-2"
+                transition={{ delay: 0.5 }}
+                className="mt-10 flex flex-wrap gap-2"
               >
                 {[
-                  "React.js",
+                  "React",
                   "Node.js",
                   "TypeScript",
-                  "Microservices",
-                  "API Design",
-                  "Performance Optimization",
-                  "Team Leadership",
-                  "CI/CD",
+                  "AWS",
+                  "Performance",
+                  "Scalability",
+                  "Leadership",
+                  "System Design",
                 ].map((tag, idx) => (
                   <motion.span
                     key={tag}
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: idx * 0.05 }}
-                    whileHover={{ scale: 1.05 }}
-                    className="px-4 py-2 text-sm font-medium rounded-lg bg-gradient-to-r from-brand-50 to-accent-50 dark:from-brand-950/50 dark:to-accent-950/50 text-brand-700 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/50 cursor-default hover:shadow-lg transition-all"
+                    transition={{ delay: 0.5 + idx * 0.04 }}
+                    whileHover={{ y: -2, scale: 1.05 }}
+                    className="px-4 py-2 text-sm font-semibold rounded-full bg-white border border-gray-200 text-gray-700 cursor-default hover:border-blue-400 hover:shadow-md transition-all duration-300"
                   >
                     {tag}
                   </motion.span>
@@ -201,39 +235,53 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* Right - Highlight cards Grid */}
+          {/* Right - Highlight Cards Grid with Better Styling */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-5"
+            transition={{ duration: 0.7 }}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
             {highlights.map(({ icon: Icon, title, description, color }, i) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative glass-card p-6 cursor-default overflow-hidden"
+                transition={{ delay: 0.2 + i * 0.1 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                className="group relative"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/0 to-white/5 dark:to-gray-800/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute -top-8 -right-8 w-16 h-16 bg-gradient-to-br from-white/10 to-white/0 dark:from-gray-700/10 rounded-full group-hover:scale-150 transition-transform duration-500" />
-                
-                <div className="relative">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-${color}/20`}
-                  >
-                    <Icon size={20} className="text-white" />
+                {/* Animated glow on hover */}
+                <motion.div
+                  className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${color} opacity-0 group-hover:opacity-25 blur-xl transition-all duration-500`}
+                  whileHover={{ blur: 20 }}
+                />
+
+                {/* Card */}
+                <div className={`relative bg-white border border-gray-200 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden`}>
+                  {/* Top gradient accent */}
+                  <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${color}`} />
+                  
+                  <div className="relative">
+                    {/* Icon */}
+                    <motion.div
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4 shadow-lg`}
+                      whileHover={{ rotate: 360, scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <Icon size={20} className="text-white" />
+                    </motion.div>
+
+                    {/* Content */}
+                    <h4 className="font-bold text-gray-900 mb-2 text-base">
+                      {title}
+                    </h4>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      {description}
+                    </p>
                   </div>
-                  <h4 className="font-bold text-gray-900 dark:text-white mb-3 text-sm">
-                    {title}
-                  </h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                    {description}
-                  </p>
                 </div>
               </motion.div>
             ))}

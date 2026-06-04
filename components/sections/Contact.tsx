@@ -102,10 +102,10 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding relative bg-gray-50/50 dark:bg-gray-900/30">
+    <section id="contact" className="section-padding relative bg-gradient-to-b from-white via-blue-50 to-white">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-t from-brand-500/5 to-transparent dark:from-brand-500/8 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-t from-indigo-300/30 to-transparent blur-3xl" />
       </div>
 
       <div className="container-max relative">
@@ -125,10 +125,10 @@ export function Contact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Contact Information
               </h3>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
+              <p className="text-gray-600 text-sm mb-6">
                 I&apos;m currently open to new opportunities. Whether it&apos;s a
                 full-time role or a contract project, feel free to reach out.
               </p>
@@ -145,7 +145,7 @@ export function Contact() {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
                     whileHover={{ x: 4 }}
-                    className="flex items-center gap-3 p-3 glass-card group"
+                    className="flex items-center gap-3 p-3 bg-white border border-blue-200 group rounded-xl shadow-sm hover:shadow-md transition-all"
                   >
                     <div
                       className={`w-9 h-9 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200`}
@@ -153,8 +153,8 @@ export function Contact() {
                       <Icon size={16} className="text-white" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">{label}</p>
-                      <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      <p className="text-xs text-gray-600">{ label}</p>
+                      <p className="text-sm font-medium text-gray-800">
                         {value}
                       </p>
                     </div>
@@ -164,7 +164,7 @@ export function Contact() {
 
               {/* Social */}
               <div className="mt-6">
-                <p className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">
+                <p className="text-xs text-gray-600 uppercase tracking-wider mb-3">
                   Find me on
                 </p>
                 <div className="flex gap-3">
@@ -175,7 +175,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className={`w-10 h-10 flex items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 transition-all duration-200 ${color}`}
+                      className={`w-10 h-10 flex items-center justify-center rounded-xl border border-blue-300 text-gray-600 transition-all duration-200 ${color}`}
                       whileHover={{ scale: 1.1, y: -2 }}
                       whileTap={{ scale: 0.9 }}
                     >
@@ -195,8 +195,8 @@ export function Contact() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-3"
           >
-            <div className="glass-card p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
+            <div className="bg-white border border-blue-200 p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">
                 Send a Message
               </h3>
 
@@ -205,7 +205,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="user_name"
-                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                      className="block text-sm font-medium text-gray-800 mb-1.5"
                     >
                       Your Name
                     </label>
@@ -217,13 +217,13 @@ export function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="John Doe"
-                      className="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-blue-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="user_email"
-                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                      className="block text-sm font-medium text-gray-800 mb-1.5"
                     >
                       Your Email
                     </label>
@@ -235,7 +235,7 @@ export function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="john@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-blue-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm"
                     />
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                    className="block text-sm font-medium text-gray-800 mb-1.5"
                   >
                     Message
                   </label>
@@ -255,7 +255,7 @@ export function Contact() {
                     required
                     rows={5}
                     placeholder="Tell me about your project or opportunity..."
-                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all text-sm resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-blue-200 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm resize-none"
                   />
                 </div>
 
@@ -264,7 +264,7 @@ export function Contact() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 p-3 rounded-xl bg-green-50 dark:bg-green-950/50 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/50 text-sm"
+                    className="flex items-center gap-2 p-3 rounded-xl bg-green-100 text-green-700 border border-green-300 text-sm"
                   >
                     <CheckCircle size={16} />
                     Message sent! I&apos;ll get back to you soon.
@@ -274,7 +274,7 @@ export function Contact() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800/50 text-sm"
+                    className="flex items-center gap-2 p-3 rounded-xl bg-red-100 text-red-700 border border-red-300 text-sm"
                   >
                     <AlertCircle size={16} />
                     Failed to send. Please email me directly at shivamottu@gmail.com
