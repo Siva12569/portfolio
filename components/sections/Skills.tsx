@@ -1,235 +1,243 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  BarChart3,
+  Database,
+  Monitor,
+  Rocket,
+  Server,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface Skill {
   name: string;
   level: number;
-  color: string;
 }
 
 interface SkillCategory {
   title: string;
-  emoji: string;
+  tagline: string;
+  icon: LucideIcon;
   gradient: string;
+  tint: string;
   skills: Skill[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
     title: "Frontend",
-    emoji: "🎨",
-    gradient: "from-cyan-500 to-blue-500",
+    tagline: "Pixel-perfect, accessible interfaces",
+    icon: Monitor,
+    gradient: "from-cyan-500 to-blue-600",
+    tint: "bg-cyan-50 text-cyan-700",
     skills: [
-      { name: "React.js", level: 95, color: "from-cyan-500 to-blue-500" },
-      { name: "TypeScript", level: 90, color: "from-blue-500 to-indigo-500" },
-      { name: "JavaScript", level: 95, color: "from-yellow-400 to-orange-500" },
-      { name: "Redux", level: 85, color: "from-purple-500 to-violet-500" },
-      { name: "HTML5 / CSS3", level: 92, color: "from-orange-500 to-red-500" },
+      { name: "React.js", level: 95 },
+      { name: "JavaScript", level: 95 },
+      { name: "HTML5 / CSS3", level: 92 },
+      { name: "TypeScript", level: 90 },
+      { name: "Redux", level: 85 },
+    ],
+  },
+  {
+    title: "Data Visualization",
+    tagline: "Turning data into interactive stories",
+    icon: BarChart3,
+    gradient: "from-orange-500 to-rose-500",
+    tint: "bg-orange-50 text-orange-700",
+    skills: [
+      { name: "D3.js", level: 85 },
+      { name: "SVG & Canvas", level: 85 },
+      { name: "Interactive Dashboards", level: 88 },
     ],
   },
   {
     title: "Backend",
-    emoji: "⚙️",
-    gradient: "from-green-500 to-emerald-500",
+    tagline: "Scalable services and clean APIs",
+    icon: Server,
+    gradient: "from-emerald-500 to-teal-600",
+    tint: "bg-emerald-50 text-emerald-700",
     skills: [
-      { name: "Node.js", level: 93, color: "from-green-500 to-emerald-500" },
-      { name: "Express.js", level: 90, color: "from-gray-500 to-gray-600" },
-      { name: "REST APIs", level: 95, color: "from-blue-500 to-cyan-500" },
-      { name: "Microservices", level: 88, color: "from-indigo-500 to-purple-500" },
-      { name: "Python", level: 75, color: "from-yellow-500 to-blue-500" },
+      { name: "REST APIs", level: 95 },
+      { name: "Node.js", level: 93 },
+      { name: "Express.js", level: 90 },
+      { name: "Microservices", level: 88 },
+      { name: "Python", level: 75 },
     ],
   },
   {
     title: "Database",
-    emoji: "🗄️",
-    gradient: "from-orange-500 to-amber-500",
+    tagline: "Reliable, well-modelled data",
+    icon: Database,
+    gradient: "from-amber-500 to-orange-600",
+    tint: "bg-amber-50 text-amber-700",
     skills: [
-      { name: "MySQL", level: 88, color: "from-orange-500 to-amber-500" },
-      { name: "MongoDB", level: 85, color: "from-green-500 to-emerald-500" },
+      { name: "MySQL", level: 88 },
+      { name: "MongoDB", level: 85 },
     ],
   },
   {
     title: "DevOps & Tools",
-    emoji: "🚀",
-    gradient: "from-purple-500 to-pink-500",
+    tagline: "Shipping fast, safely",
+    icon: Rocket,
+    gradient: "from-violet-500 to-fuchsia-600",
+    tint: "bg-violet-50 text-violet-700",
     skills: [
-      { name: "Git / GitHub", level: 92, color: "from-gray-700 to-gray-900" },
-      { name: "CI/CD", level: 82, color: "from-blue-500 to-cyan-500" },
-      { name: "Docker", level: 78, color: "from-sky-500 to-blue-500" },
-      { name: "Jest / Testing", level: 85, color: "from-red-500 to-rose-500" },
-      { name: "Performance Opt.", level: 90, color: "from-purple-500 to-pink-500" },
+      { name: "Git / GitHub", level: 92 },
+      { name: "Performance Opt.", level: 90 },
+      { name: "Jest / Testing", level: 85 },
+      { name: "CI/CD", level: 82 },
+      { name: "Docker", level: 78 },
     ],
   },
 ];
 
-// Innovative Skill Card Component - Premium Gem Style
-function SkillBox({ skill, index }: { skill: Skill; index: number }) {
-  const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true });
+const additionalTech = [
+  "Next.js",
+  "Tailwind CSS",
+  "GraphQL",
+  "WebSockets",
+  "Redis",
+  "AWS",
+  "Nginx",
+  "Webpack",
+  "Vite",
+];
+
+function levelLabel(level: number) {
+  if (level >= 90) return "Expert";
+  if (level >= 80) return "Advanced";
+  return "Proficient";
+}
+
+function SkillRow({
+  skill,
+  gradient,
+  index,
+}: {
+  skill: Skill;
+  gradient: string;
+  index: number;
+}) {
+  return (
+    <li className="group/row">
+      <div className="flex items-baseline justify-between mb-1.5">
+        <span className="text-sm font-semibold text-gray-800 group-hover/row:text-gray-950 transition-colors">
+          {skill.name}
+        </span>
+        <span className="text-xs font-medium text-gray-500 tabular-nums">
+          <span className="hidden sm:inline mr-1.5 text-gray-400">
+            {levelLabel(skill.level)}
+          </span>
+          {skill.level}%
+        </span>
+      </div>
+      <div
+        className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden"
+        role="meter"
+        aria-label={`${skill.name} proficiency`}
+        aria-valuenow={skill.level}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <motion.div
+          className={`h-full rounded-full bg-gradient-to-r ${gradient}`}
+          initial={{ width: 0 }}
+          whileInView={{ width: `${skill.level}%` }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, delay: 0.15 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </div>
+    </li>
+  );
+}
+
+function CategoryCard({ category, index }: { category: SkillCategory; index: number }) {
+  const Icon = category.icon;
+  const avg = Math.round(
+    category.skills.reduce((sum, s) => sum + s.level, 0) / category.skills.length
+  );
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
-      animate={inView ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.5, rotate: -15 }}
-      transition={{ duration: 0.6, delay: index * 0.05 }}
-      whileHover={{ scale: 1.1, y: -8 }}
-      className="relative group cursor-pointer"
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+      whileHover={{ y: -6 }}
+      className="group relative rounded-3xl bg-white/90 backdrop-blur-xl border border-gray-200/80 p-6 sm:p-7 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] hover:shadow-[0_20px_40px_-16px_rgba(59,130,246,0.25)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300"
     >
-      {/* Enhanced Animated Glow Effect */}
-      <motion.div
-        className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${skill.color} opacity-0 group-hover:opacity-25 blur-2xl transition-all duration-500`}
-        whileHover={{ blur: 25 }}
-      />
-      <motion.div
-        className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${skill.color} opacity-0 group-hover:opacity-15 blur-lg transition-all duration-500`}
+      {/* Top accent line */}
+      <div
+        className={`absolute inset-x-6 top-0 h-px bg-gradient-to-r ${category.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
       />
 
-      {/* Main Card - Premium Gradient with Minimal Border */}
-      <motion.div 
-        className={`relative h-32 rounded-2xl bg-gradient-to-br ${skill.color} overflow-hidden border border-white/20`}
-        animate={{ boxShadow: "0 4px 12px rgba(0, 0, 0, 0.06)" }}
-        whileHover={{ boxShadow: "0 12px 24px rgba(0, 0, 0, 0.12)" }}
-        transition={{ duration: 0.3 }}
-      >
-        {/* Shimmer Effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        {/* Inner Content */}
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/90 to-white/80 backdrop-blur-xl flex flex-col items-center justify-center">
-          
-          {/* Animated Circular Progress Ring */}
-          <svg
-            className="absolute w-24 h-24 transform -rotate-90"
-            viewBox="0 0 100 100"
-          >
-            {/* Background Circle - Subtle */}
-            <circle
-              cx="50"
-              cy="50"
-              r="45"
-              fill="none"
-              stroke="#f0f0f0"
-              strokeWidth="1.5"
-              opacity="0.6"
-            />
-            {/* Animated Progress Circle */}
-            <motion.circle
-              cx="50"
-              cy="50"
-              r="45"
-              fill="none"
-              stroke="url(#grad)"
-              strokeWidth="2.5"
-              strokeDasharray={2 * Math.PI * 45}
-              initial={{ strokeDashoffset: 2 * Math.PI * 45 }}
-              animate={inView ? { strokeDashoffset: 2 * Math.PI * 45 * (1 - skill.level / 100) } : { strokeDashoffset: 2 * Math.PI * 45 }}
-              transition={{ duration: 1.3, delay: index * 0.08, ease: "easeOut" }}
-              strokeLinecap="round"
-            />
-            <defs>
-              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3b82f6" />
-                <stop offset="100%" stopColor="#8b5cf6" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* Level Percentage - Center */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
-            transition={{ delay: index * 0.1 + 0.3, duration: 0.5 }}
-            className="text-center z-10"
-          >
-            <motion.span
-              className={`block text-4xl font-black bg-gradient-to-r ${skill.color} bg-clip-text text-transparent`}
-              animate={inView ? { scale: [1, 1.08, 1] } : {}}
-              transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 2.5 }}
-            >
-              {skill.level}
-            </motion.span>
-            <span className="text-xs font-bold text-gray-400 mt-0.5 uppercase tracking-wider">level</span>
-          </motion.div>
+      <header className="flex items-start gap-4 mb-6">
+        <div
+          className={`shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center shadow-lg shadow-gray-900/10 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300`}
+        >
+          <Icon className="w-6 h-6 text-white" strokeWidth={2} />
         </div>
-      </motion.div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-bold text-lg text-gray-900 leading-tight">{category.title}</h3>
+          <p className="text-sm text-gray-500 mt-0.5">{category.tagline}</p>
+        </div>
+        <span
+          className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${category.tint}`}
+          title="Average proficiency"
+        >
+          {avg}%
+        </span>
+      </header>
 
-      {/* Skill Name Below */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-        transition={{ delay: index * 0.08 + 0.2, duration: 0.5 }}
-        className="mt-3.5 text-center"
-      >
-        <p className="font-bold text-sm text-gray-700 group-hover:text-gray-900 transition-colors duration-300">
-          {skill.name}
-        </p>
-      </motion.div>
-
-      {/* Floating Particles - Enhanced */}
-      {inView && (
-        <>
-          {[...Array(4)].map((_, i) => (
-            <motion.div
-              key={i}
-              className={`absolute w-1 h-1 rounded-full bg-gradient-to-br ${skill.color}`}
-              initial={{ x: 0, y: 0, opacity: 0 }}
-              animate={{
-                x: Math.cos((i / 4) * Math.PI * 2) * 40,
-                y: Math.sin((i / 4) * Math.PI * 2) * 40,
-                opacity: [0, 0.5, 0],
-                scale: [0, 1, 0],
-              }}
-              transition={{
-                duration: 2.2,
-                repeat: Infinity,
-                delay: i * 0.35,
-              }}
-              style={{ left: "50%", top: "50%", marginLeft: "-2px", marginTop: "-2px" }}
-            />
-          ))}
-        </>
-      )}
-    </motion.div>
+      <ul className="space-y-4">
+        {category.skills.map((skill, i) => (
+          <SkillRow key={skill.name} skill={skill} gradient={category.gradient} index={i} />
+        ))}
+      </ul>
+    </motion.article>
   );
 }
 
 export function Skills() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.2,
-      },
-    },
-  };
+  const [active, setActive] = useState<string>("All");
+  const filters = ["All", ...skillCategories.map((c) => c.title)];
+  const visible =
+    active === "All" ? skillCategories : skillCategories.filter((c) => c.title === active);
 
-  const categoryVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
+  const totalSkills = skillCategories.reduce((n, c) => n + c.skills.length, 0);
+  const expertCount = skillCategories.flatMap((c) => c.skills).filter((s) => s.level >= 90).length;
 
   return (
-    <section id="skills" className="relative section-padding overflow-hidden bg-gradient-to-b from-white via-blue-50/30 to-white">
-      {/* Animated Background Elements */}
+    <section
+      id="skills"
+      className="relative section-padding overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white"
+    >
+      {/* Background: soft grid + glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgb(226 232 240 / 0.6) 1px, transparent 1px), linear-gradient(to bottom, rgb(226 232 240 / 0.6) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+          }}
+        />
         <motion.div
           animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
-          transition={{ duration: 15, repeat: Infinity }}
-          className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-blue-300/20 to-cyan-300/10 rounded-full blur-3xl"
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-10 left-0 w-80 h-80 bg-gradient-to-br from-blue-300/25 to-cyan-200/10 rounded-full blur-3xl"
         />
         <motion.div
           animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
-          transition={{ duration: 18, repeat: Infinity }}
-          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-indigo-300/20 to-purple-300/10 rounded-full blur-3xl"
+          transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-violet-300/25 to-orange-200/10 rounded-full blur-3xl"
         />
       </div>
 
@@ -238,97 +246,100 @@ export function Skills() {
           badge="Technical Skills"
           title="My"
           titleHighlight="Tech Stack"
-          description="Expertise across the full stack — from pixel-perfect UIs to scalable backend systems."
+          description="Expertise across the full stack — from pixel-perfect UIs and D3-powered data visualizations to scalable backend systems."
         />
 
-        {/* Skills Grid by Category */}
+        {/* Summary stats */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="space-y-16"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-3 max-w-xl mx-auto mb-10 rounded-2xl bg-white/80 backdrop-blur border border-gray-200/80 divide-x divide-gray-200/80 shadow-sm"
         >
-          {skillCategories.map((category, catIndex) => (
-            <motion.div
-              key={category.title}
-              variants={categoryVariants}
-              className="group"
-            >
-              {/* Category Header with Icon */}
-              <div className="flex items-center gap-4 mb-8">
-                <motion.div
-                  whileHover={{ rotate: 360, scale: 1.15 }}
-                  transition={{ duration: 0.7 }}
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center text-3xl shadow-lg`}
-                >
-                  {category.emoji}
-                </motion.div>
-                <div>
-                  <h3 className="font-bold text-2xl text-gray-900">
-                    {category.title}
-                  </h3>
-                  <div className="h-1 w-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mt-2" />
-                </div>
+          {[
+            { value: skillCategories.length, label: "Domains" },
+            { value: totalSkills, label: "Core skills" },
+            { value: expertCount, label: "Expert level" },
+          ].map((stat) => (
+            <div key={stat.label} className="py-4 text-center">
+              <div className="text-2xl font-black text-gray-900 tabular-nums">{stat.value}</div>
+              <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mt-0.5">
+                {stat.label}
               </div>
-
-              {/* Skills Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                {category.skills.map((skill, skillIndex) => (
-                  <SkillBox
-                    key={skill.name}
-                    skill={skill}
-                    index={skillIndex}
-                  />
-                ))}
-              </div>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
 
-        {/* Additional Tech Stack - Floating Badges */}
+        {/* Category filter */}
+        <div
+          role="tablist"
+          aria-label="Filter skills by category"
+          className="flex flex-wrap justify-center gap-2 mb-10"
+        >
+          {filters.map((f) => {
+            const isActive = f === active;
+            return (
+              <button
+                key={f}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActive(f)}
+                className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                  isActive
+                    ? "text-white"
+                    : "text-gray-600 hover:text-gray-900 bg-white border border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="skills-filter-pill"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 shadow-md shadow-blue-500/25"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative">{f}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Category cards */}
+        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visible.map((category, i) => (
+              <CategoryCard key={category.title} category={category} index={i} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Additional tech */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-          className="mt-20 pt-12 border-t border-gray-200"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-16 rounded-3xl border border-dashed border-gray-300 bg-white/60 backdrop-blur p-6 sm:p-8"
         >
-          <p className="text-center text-sm text-gray-600 mb-6 uppercase tracking-widest font-semibold">
+          <p className="flex items-center justify-center gap-2 text-sm text-gray-600 mb-5 uppercase tracking-widest font-semibold">
+            <Sparkles className="w-4 h-4 text-indigo-500" />
             Also Experienced With
           </p>
-          <motion.div
-            className="flex flex-wrap justify-center gap-3"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {[
-              "D3.js",
-              "WebSockets",
-              "Redis",
-              "AWS",
-              "Nginx",
-              "GraphQL",
-              "Webpack",
-              "Vite",
-              "Tailwind CSS",
-              "Next.js",
-            ].map((tech, i) => (
-              <motion.div
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {additionalTech.map((tech, i) => (
+              <motion.span
                 key={tech}
-                initial={{ opacity: 0, scale: 0.6 }}
+                initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.04 }}
                 whileHover={{ y: -3 }}
-                className="px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-semibold text-gray-600 cursor-default hover:border-blue-300 hover:text-gray-900 transition-all duration-300 shadow-sm hover:shadow-md"
+                className="px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-semibold text-gray-600 cursor-default hover:border-blue-300 hover:text-blue-700 hover:shadow-md transition-[color,border-color,box-shadow] duration-300"
               >
                 {tech}
-              </motion.div>
+              </motion.span>
             ))}
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
