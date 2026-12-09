@@ -254,9 +254,8 @@ export function About() {
                 className="group relative"
               >
                 {/* Animated glow on hover */}
-                <motion.div
+                <div
                   className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${color} opacity-0 group-hover:opacity-25 blur-xl transition-all duration-500`}
-                  whileHover={{ blur: 20 }}
                 />
 
                 {/* Card */}
