@@ -8,7 +8,6 @@ import {
   Monitor,
   Rocket,
   Server,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -22,8 +21,6 @@ interface SkillCategory {
   title: string;
   tagline: string;
   icon: LucideIcon;
-  gradient: string;
-  tint: string;
   skills: Skill[];
 }
 
@@ -32,8 +29,6 @@ const skillCategories: SkillCategory[] = [
     title: "Frontend",
     tagline: "Pixel-perfect, accessible interfaces",
     icon: Monitor,
-    gradient: "from-cyan-500 to-blue-600",
-    tint: "bg-cyan-50 text-cyan-700",
     skills: [
       { name: "React.js", level: 95 },
       { name: "JavaScript", level: 95 },
@@ -46,8 +41,6 @@ const skillCategories: SkillCategory[] = [
     title: "Data Visualization",
     tagline: "Turning data into interactive stories",
     icon: BarChart3,
-    gradient: "from-orange-500 to-rose-500",
-    tint: "bg-orange-50 text-orange-700",
     skills: [
       { name: "D3.js", level: 85 },
       { name: "SVG & Canvas", level: 85 },
@@ -58,8 +51,6 @@ const skillCategories: SkillCategory[] = [
     title: "Backend",
     tagline: "Scalable services and clean APIs",
     icon: Server,
-    gradient: "from-emerald-500 to-teal-600",
-    tint: "bg-emerald-50 text-emerald-700",
     skills: [
       { name: "REST APIs", level: 95 },
       { name: "Node.js", level: 93 },
@@ -72,8 +63,6 @@ const skillCategories: SkillCategory[] = [
     title: "Database",
     tagline: "Reliable, well-modelled data",
     icon: Database,
-    gradient: "from-amber-500 to-orange-600",
-    tint: "bg-amber-50 text-amber-700",
     skills: [
       { name: "MySQL", level: 88 },
       { name: "MongoDB", level: 85 },
@@ -83,8 +72,6 @@ const skillCategories: SkillCategory[] = [
     title: "DevOps & Tools",
     tagline: "Shipping fast, safely",
     icon: Rocket,
-    gradient: "from-violet-500 to-fuchsia-600",
-    tint: "bg-violet-50 text-violet-700",
     skills: [
       { name: "Git / GitHub", level: 92 },
       { name: "Performance Opt.", level: 90 },
@@ -115,28 +102,26 @@ function levelLabel(level: number) {
 
 function SkillRow({
   skill,
-  gradient,
   index,
 }: {
   skill: Skill;
-  gradient: string;
   index: number;
 }) {
   return (
     <li className="group/row">
       <div className="flex items-baseline justify-between mb-1.5">
-        <span className="text-sm font-semibold text-gray-800 group-hover/row:text-gray-950 transition-colors">
+        <span className="text-sm font-semibold text-slate-800 group-hover/row:text-slate-950 transition-colors">
           {skill.name}
         </span>
-        <span className="text-xs font-medium text-gray-500 tabular-nums">
-          <span className="hidden sm:inline mr-1.5 text-gray-400">
+        <span className="text-xs font-medium text-slate-500 tabular-nums">
+          <span className="hidden sm:inline mr-1.5 text-slate-400">
             {levelLabel(skill.level)}
           </span>
           {skill.level}%
         </span>
       </div>
       <div
-        className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden"
+        className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"
         role="meter"
         aria-label={`${skill.name} proficiency`}
         aria-valuenow={skill.level}
@@ -144,7 +129,7 @@ function SkillRow({
         aria-valuemax={100}
       >
         <motion.div
-          className={`h-full rounded-full bg-gradient-to-r ${gradient}`}
+          className="h-full rounded-full bg-blue-600"
           initial={{ width: 0 }}
           whileInView={{ width: `${skill.level}%` }}
           viewport={{ once: true }}
@@ -169,25 +154,21 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.45, delay: index * 0.06 }}
       whileHover={{ y: -6 }}
-      className="group relative rounded-3xl bg-white/90 backdrop-blur-xl border border-gray-200/80 p-6 sm:p-7 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] hover:shadow-[0_20px_40px_-16px_rgba(59,130,246,0.25)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300"
+      className="group relative rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 hover:border-slate-300 hover:shadow-[0_16px_40px_-24px_rgba(15,23,42,0.25)] transition-[box-shadow,border-color] duration-300"
     >
-      {/* Top accent line */}
-      <div
-        className={`absolute inset-x-6 top-0 h-px bg-gradient-to-r ${category.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
-      />
 
       <header className="flex items-start gap-4 mb-6">
         <div
-          className={`shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center shadow-lg shadow-gray-900/10 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300`}
+          className="shrink-0 w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300"
         >
-          <Icon className="w-6 h-6 text-white" strokeWidth={2} />
+          <Icon className="w-5 h-5" strokeWidth={2} />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-bold text-lg text-gray-900 leading-tight">{category.title}</h3>
-          <p className="text-sm text-gray-500 mt-0.5">{category.tagline}</p>
+          <h3 className="font-bold text-lg text-slate-900 leading-tight">{category.title}</h3>
+          <p className="text-sm text-slate-500 mt-0.5">{category.tagline}</p>
         </div>
         <span
-          className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${category.tint}`}
+          className="shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold tabular-nums"
           title="Average proficiency"
         >
           {avg}%
@@ -196,7 +177,7 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
 
       <ul className="space-y-4">
         {category.skills.map((skill, i) => (
-          <SkillRow key={skill.name} skill={skill} gradient={category.gradient} index={i} />
+          <SkillRow key={skill.name} skill={skill} index={i} />
         ))}
       </ul>
     </motion.article>
@@ -209,67 +190,20 @@ export function Skills() {
   const visible =
     active === "All" ? skillCategories : skillCategories.filter((c) => c.title === active);
 
-  const totalSkills = skillCategories.reduce((n, c) => n + c.skills.length, 0);
-  const expertCount = skillCategories.flatMap((c) => c.skills).filter((s) => s.level >= 90).length;
 
   return (
     <section
       id="skills"
-      className="relative section-padding overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white"
+      className="relative section-padding bg-white"
     >
-      {/* Background: soft grid + glows */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgb(226 232 240 / 0.6) 1px, transparent 1px), linear-gradient(to bottom, rgb(226 232 240 / 0.6) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-          }}
-        />
-        <motion.div
-          animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-10 left-0 w-80 h-80 bg-gradient-to-br from-blue-300/25 to-cyan-200/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
-          transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-violet-300/25 to-orange-200/10 rounded-full blur-3xl"
-        />
-      </div>
-
       <div className="container-max relative">
         <SectionHeading
-          badge="Technical Skills"
-          title="My"
-          titleHighlight="Tech Stack"
+          badge="Skills"
+          title="Technical"
+          titleHighlight="Stack"
           description="Expertise across the full stack — from pixel-perfect UIs and D3-powered data visualizations to scalable backend systems."
         />
 
-        {/* Summary stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="grid grid-cols-3 max-w-xl mx-auto mb-10 rounded-2xl bg-white/80 backdrop-blur border border-gray-200/80 divide-x divide-gray-200/80 shadow-sm"
-        >
-          {[
-            { value: skillCategories.length, label: "Domains" },
-            { value: totalSkills, label: "Core skills" },
-            { value: expertCount, label: "Expert level" },
-          ].map((stat) => (
-            <div key={stat.label} className="py-4 text-center">
-              <div className="text-2xl font-black text-gray-900 tabular-nums">{stat.value}</div>
-              <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mt-0.5">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
 
         {/* Category filter */}
         <div
@@ -288,13 +222,13 @@ export function Skills() {
                 className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                   isActive
                     ? "text-white"
-                    : "text-gray-600 hover:text-gray-900 bg-white border border-gray-200 hover:border-gray-300"
+                    : "text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="skills-filter-pill"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 shadow-md shadow-blue-500/25"
+                    className="absolute inset-0 rounded-full bg-slate-900"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -319,10 +253,10 @@ export function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-16 rounded-3xl border border-dashed border-gray-300 bg-white/60 backdrop-blur p-6 sm:p-8"
+          className="mt-16 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8"
         >
-          <p className="flex items-center justify-center gap-2 text-sm text-gray-600 mb-5 uppercase tracking-widest font-semibold">
-            <Sparkles className="w-4 h-4 text-indigo-500" />
+          <p className="flex items-center justify-center gap-2 text-sm text-slate-600 mb-5 uppercase tracking-widest font-semibold">
+            
             Also Experienced With
           </p>
           <div className="flex flex-wrap justify-center gap-2.5">
@@ -334,7 +268,7 @@ export function Skills() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.04 }}
                 whileHover={{ y: -3 }}
-                className="px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-semibold text-gray-600 cursor-default hover:border-blue-300 hover:text-blue-700 hover:shadow-md transition-[color,border-color,box-shadow] duration-300"
+                className="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-600 cursor-default hover:border-blue-300 hover:text-blue-700 hover:shadow-md transition-[color,border-color,box-shadow] duration-300"
               >
                 {tech}
               </motion.span>

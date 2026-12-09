@@ -1,121 +1,105 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Download, Heart, Code2 } from "lucide-react";
+import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { site } from "@/lib/site";
 
 const socialLinks = [
-  {
-    icon: Linkedin,
-    href: "https://linkedin.com/in/shivamottu",
-    label: "LinkedIn",
-    color: "hover:text-blue-500",
-  },
-  {
-    icon: Github,
-    href: "https://github.com/shivamottu",
-    label: "GitHub",
-    color: "hover:text-gray-900 dark:hover:text-white",
-  },
-  {
-    icon: Mail,
-    href: "mailto:shivamottu@gmail.com",
-    label: "Email",
-    color: "hover:text-red-500",
-  },
+  { icon: Linkedin, href: site.linkedin, label: "LinkedIn" },
+  { icon: Github, href: site.github, label: "GitHub" },
+  { icon: Mail, href: `mailto:${site.email}`, label: "Email" },
 ];
 
+const quickLinks = ["About", "Skills", "Experience", "Projects", "Contact"];
+
 export function Footer() {
-  const scrollTo = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollTo = (href: string) =>
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <footer className="relative bg-gray-50 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800">
-      {/* Top gradient line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-brand-500 to-transparent" />
-
-      <div className="container-max px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
+    <footer className="bg-slate-950 text-slate-400">
+      <div className="container-max px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-10 mb-12">
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-lg flex items-center justify-center">
-                <Code2 size={16} className="text-white" />
-              </div>
-              <span className="font-bold text-lg gradient-text">Shiva Mottu</span>
+            <div className="flex items-center gap-2.5 mb-4">
+              <span className="w-9 h-9 rounded-lg bg-white text-slate-950 flex items-center justify-center text-sm font-bold">
+                SM
+              </span>
+              <span className="font-semibold text-white">{site.name}</span>
             </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs">
-              Senior Software Engineer building scalable applications and modern
-              user experiences.
+            <p className="text-sm leading-relaxed max-w-sm">
+              {site.role} building scalable web platforms, data visualizations and modern user
+              experiences.
             </p>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0A66C2] text-white text-sm font-semibold hover:bg-[#004182] transition-colors"
+            >
+              <Linkedin size={16} />
+              Connect on LinkedIn
+            </a>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-3 text-sm uppercase tracking-wider">
-              Quick Links
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
+              Navigate
             </h3>
-            <ul className="space-y-2">
-              {["About", "Skills", "Experience", "Projects", "Contact"].map(
-                (item) => (
-                  <li key={item}>
-                    <button
-                      onClick={() => scrollTo(`#${item.toLowerCase()}`)}
-                      className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-500 dark:hover:text-brand-400 transition-colors"
-                    >
-                      {item}
-                    </button>
-                  </li>
-                )
-              )}
+            <ul className="space-y-2.5">
+              {quickLinks.map((item) => (
+                <li key={item}>
+                  <button
+                    onClick={() => scrollTo(`#${item.toLowerCase()}`)}
+                    className="text-sm hover:text-white transition-colors"
+                  >
+                    {item}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact & Download */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-3 text-sm uppercase tracking-wider">
-              Get In Touch
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
+              Contact
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-              shivamottu@gmail.com
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-              Telangana, India
-            </p>
-            <a
-              href="/resume.pdf"
-              download
-              className="btn-secondary !py-2 !px-4 !text-sm inline-flex"
-            >
-              <Download size={14} />
-              Download Resume
-            </a>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <a href={`mailto:${site.email}`} className="hover:text-white transition-colors">
+                  {site.email}
+                </a>
+              </li>
+              <li>{site.location}</li>
+              <li>
+                <a
+                  href={site.resume}
+                  download
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  <Download size={14} />
+                  Download resume
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
-            © 2026 Shiva Mottu. Made with{" "}
-            <Heart size={14} className="text-red-500 fill-red-500" />
-            All Rights Reserved.
+        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm">
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-3">
-            {socialLinks.map(({ icon: Icon, href, label, color }) => (
-              <motion.a
+          <div className="flex items-center gap-1">
+            {socialLinks.map(({ icon: Icon, href, label }) => (
+              <a
                 key={label}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={label}
-                className={`w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 ${color} transition-all duration-200`}
-                whileHover={{ scale: 1.1, y: -2 }}
-                whileTap={{ scale: 0.9 }}
+                className="w-9 h-9 flex items-center justify-center rounded-md hover:text-white hover:bg-slate-800 transition-colors"
               >
-                <Icon size={16} />
-              </motion.a>
+                <Icon size={17} />
+              </a>
             ))}
           </div>
         </div>

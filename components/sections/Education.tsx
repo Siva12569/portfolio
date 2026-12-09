@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Award, ExternalLink } from "lucide-react";
+import { Award, GraduationCap, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const education = [
@@ -9,14 +9,12 @@ const education = [
     id: "masters",
     degree: "Master of Science",
     field: "Computer Science",
-    institution: "University of Côte d'Azur",
+    institution: "Université Côte d'Azur",
     location: "Nice, France",
     period: "2020 – 2021",
-    flag: "🇫🇷",
     description:
-      "Pursued advanced studies in software engineering and distributed systems in the heart of the French Riviera.",
+      "Advanced studies in software engineering and distributed systems.",
     highlights: ["Distributed Systems", "Machine Learning", "Software Architecture"],
-    color: "from-blue-500 to-purple-500",
   },
   {
     id: "bachelors",
@@ -25,84 +23,60 @@ const education = [
     institution: "Jawaharlal Nehru Technological University",
     location: "Hyderabad, India",
     period: "2012 – 2016",
-    flag: "🇮🇳",
     description:
-      "Foundation in computer science fundamentals, algorithms, data structures, and software development practices.",
+      "Foundations in algorithms, data structures, databases and software development.",
     highlights: ["Algorithms & Data Structures", "Database Systems", "Web Technologies"],
-    color: "from-orange-500 to-red-500",
   },
 ];
 
 const certifications = [
-  {
-    title: "Python Certification",
-    issuer: "HackerRank",
-    icon: "🐍",
-    color: "from-green-500 to-emerald-500",
-    url: "#",
-  },
-  {
-    title: "JavaScript Certification",
-    issuer: "edX",
-    icon: "⚡",
-    color: "from-yellow-400 to-orange-500",
-    url: "#",
-  },
+  { title: "Python Certification", issuer: "HackerRank" },
+  { title: "JavaScript Certification", issuer: "edX" },
 ];
 
 export function Education() {
   return (
-    <section id="education" className="section-padding relative bg-gradient-to-b from-white via-blue-50 to-white">
+    <section id="education" className="section-padding relative bg-slate-50 border-y border-slate-200/70">
       <div className="container-max">
         <SectionHeading
-          badge="Education & Certs"
+          badge="Education"
           title="Academic"
           titleHighlight="Background"
-          description="Formal education backed by continuous learning and industry certifications."
+          description="Formal education complemented by continuous learning and industry certifications."
         />
 
-        {/* Education */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
           {education.map((edu, i) => (
-            <motion.div
+            <motion.article
               key={edu.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.5 }}
-              whileHover={{ y: -4 }}
-              className="bg-white border border-blue-200 p-6 group rounded-2xl shadow-sm hover:shadow-lg transition-all"
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="rounded-2xl border border-slate-200 bg-white p-7 hover:border-slate-300 hover:shadow-[0_16px_40px_-24px_rgba(15,23,42,0.25)] transition-all duration-300"
             >
               <div className="flex items-start gap-4">
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${edu.color} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200`}
-                >
-                  <GraduationCap size={22} className="text-white" />
+                <div className="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <GraduationCap size={21} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span className="text-lg" aria-hidden="true">{edu.flag}</span>
-                    <span className="text-xs font-medium text-gray-600 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
-                      {edu.period}
-                    </span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h3 className="font-semibold text-slate-900 text-lg leading-tight">
+                      {edu.degree}
+                    </h3>
+                    <span className="text-sm text-slate-500 tabular-nums">{edu.period}</span>
                   </div>
-                  <h3 className="font-bold text-gray-900 text-lg leading-tight">
-                    {edu.degree}
-                  </h3>
-                  <p className="text-brand-600 dark:text-brand-400 font-medium text-sm mb-1">
-                    {edu.field}
+                  <p className="text-blue-600 font-medium text-sm mt-0.5">{edu.field}</p>
+                  <p className="mt-2 text-sm text-slate-700 font-medium">{edu.institution}</p>
+                  <p className="text-sm text-slate-500 inline-flex items-center gap-1">
+                    <MapPin size={13} /> {edu.location}
                   </p>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm mb-3">
-                    {edu.institution} · {edu.location}
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-3">
-                    {edu.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">{edu.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {edu.highlights.map((h) => (
                       <span
                         key={h}
-                        className="px-2.5 py-1 text-xs rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-medium"
+                        className="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-600"
                       >
                         {h}
                       </span>
@@ -110,55 +84,32 @@ export function Education() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 
-        {/* Certifications */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.2 }}
+          className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7"
         >
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
             Certifications
           </h3>
-          <div className="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
-            {certifications.map((cert, i) => (
-              <motion.a
+          <div className="grid sm:grid-cols-2 gap-3">
+            {certifications.map((cert) => (
+              <div
                 key={cert.title}
-                href={cert.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                whileHover={{ y: -4, scale: 1.02 }}
-                className="flex-1 glass-card p-5 group flex items-center gap-4"
+                className="flex items-center gap-3 rounded-xl bg-white border border-slate-200 px-4 py-3"
               >
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cert.color} flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform duration-200`}
-                >
-                  {cert.icon}
+                <Award size={18} className="text-amber-500 shrink-0" />
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-900 text-sm">{cert.title}</p>
+                  <p className="text-xs text-slate-500">{cert.issuer}</p>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <Award size={14} className="text-amber-500 shrink-0" />
-                    <h4 className="font-semibold text-gray-900 dark:text-white text-sm truncate">
-                      {cert.title}
-                    </h4>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                    {cert.issuer}
-                  </p>
-                </div>
-                <ExternalLink
-                  size={14}
-                  className="text-gray-400 dark:text-gray-600 group-hover:text-brand-500 transition-colors shrink-0"
-                />
-              </motion.a>
+              </div>
             ))}
           </div>
         </motion.div>

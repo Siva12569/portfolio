@@ -1,19 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Zap } from "lucide-react";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Bot,
+  Factory,
+  Github,
+  Network,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/lib/site";
 
 interface Project {
   id: string;
   title: string;
+  category: string;
   description: string;
-  longDescription: string;
   tech: string[];
-  gradient: string;
-  icon: string;
-  githubUrl: string;
-  liveUrl: string;
+  icon: LucideIcon;
+  githubUrl?: string;
+  liveUrl?: string;
   featured?: boolean;
 }
 
@@ -21,182 +29,155 @@ const projects: Project[] = [
   {
     id: "ai-voice-chat",
     title: "AI Voice Chat Platform",
-    description: "Real-time conversational AI platform supporting voice and text interactions.",
-    longDescription:
-      "A full-featured real-time AI conversational platform with voice and text support. Built with WebSockets for low-latency communication, audio streaming for seamless voice, and an intuitive React frontend.",
-    tech: ["React", "WebSockets", "Node.js", "Audio Streaming", "TypeScript"],
-    gradient: "from-violet-500 via-purple-500 to-pink-500",
-    icon: "🤖",
-    githubUrl: "https://github.com/shivamottu",
-    liveUrl: "#",
+    category: "Real-time AI",
+    description:
+      "A real-time conversational AI platform with voice and text support. WebSockets provide low-latency communication, audio streaming enables seamless voice, and a React front-end keeps the experience intuitive.",
+    tech: ["React", "TypeScript", "WebSockets", "Node.js", "Audio Streaming"],
+    icon: Bot,
+    githubUrl: site.github,
     featured: true,
   },
   {
     id: "enterprise-analytics",
     title: "Enterprise Analytics Dashboard",
-    description: "Business intelligence platform with real-time analytics and interactive visualizations.",
-    longDescription:
-      "A comprehensive BI platform delivering real-time analytics with D3.js-powered charts. Supports multi-tenant data, role-based access, and interactive drill-down reports backed by MongoDB.",
-    tech: ["React", "D3.js", "Node.js", "MongoDB", "TypeScript", "Redis"],
-    gradient: "from-blue-500 via-cyan-500 to-teal-500",
-    icon: "📊",
-    githubUrl: "https://github.com/shivamottu",
-    liveUrl: "#",
+    category: "Data Visualization",
+    description:
+      "A business-intelligence platform delivering real-time analytics with D3.js charts. Supports multi-tenant data, role-based access and interactive drill-down reports backed by MongoDB and Redis.",
+    tech: ["React", "D3.js", "TypeScript", "Node.js", "MongoDB", "Redis"],
+    icon: BarChart3,
+    githubUrl: site.github,
     featured: true,
   },
   {
     id: "iot-monitoring",
     title: "IoT Monitoring Platform",
-    description: "Industrial monitoring solution with anomaly detection and real-time alerting.",
-    longDescription:
-      "Industrial-grade IoT platform monitoring thousands of sensors in real time. Features anomaly detection algorithms, historical trend analysis, and automated alerting via React dashboards.",
+    category: "Industrial IoT",
+    description:
+      "Monitors thousands of industrial sensors in real time, with anomaly detection, historical trend analysis and automated alerting surfaced through React dashboards.",
     tech: ["React", "Node.js", "MySQL", "WebSockets", "Chart.js"],
-    gradient: "from-emerald-500 via-green-500 to-lime-500",
-    icon: "🏭",
-    githubUrl: "https://github.com/shivamottu",
-    liveUrl: "#",
+    icon: Factory,
+    githubUrl: site.github,
   },
   {
     id: "api-gateway",
     title: "Microservices API Gateway",
-    description: "Scalable API architecture for enterprise applications with rate limiting and auth.",
-    longDescription:
-      "A production-ready API gateway handling routing, authentication, rate limiting, and load balancing for a microservices ecosystem. Containerized with Docker for easy orchestration.",
+    category: "Platform & Infrastructure",
+    description:
+      "A production-ready gateway handling routing, authentication, rate limiting and load balancing for a microservices ecosystem, containerised with Docker for straightforward orchestration.",
     tech: ["Node.js", "Express", "Docker", "Redis", "JWT"],
-    gradient: "from-orange-500 via-amber-500 to-yellow-500",
-    icon: "⚡",
-    githubUrl: "https://github.com/shivamottu",
-    liveUrl: "#",
+    icon: Network,
+    githubUrl: site.github,
   },
 ];
 
+function isRealLink(url?: string): url is string {
+  return !!url && url !== "#";
+}
+
 export function Projects() {
   return (
-    <section id="projects" className="section-padding relative bg-gradient-to-b from-white via-indigo-50 to-white">
-      {/* Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 right-0 w-[500px] h-[500px] bg-indigo-200/30 rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 left-0 w-[400px] h-[400px] bg-blue-200/30 rounded-full blur-3xl" />
-      </div>
-
+    <section id="projects" className="section-padding relative bg-white">
       <div className="container-max relative">
         <SectionHeading
-          badge="Featured Work"
-          title="Projects I've"
-          titleHighlight="Built"
-          description="A selection of projects showcasing my expertise across the full stack."
+          badge="Selected Work"
+          title="Featured"
+          titleHighlight="Projects"
+          description="A selection of systems I've designed and built across AI, analytics, IoT and platform engineering."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="bg-white border border-blue-200 overflow-hidden group rounded-2xl shadow-sm hover:shadow-lg transition-all"
-            >
-              {/* Gradient header */}
-              <div
-                className={`h-32 bg-gradient-to-br ${project.gradient} p-6 flex items-end relative overflow-hidden`}
+          {projects.map((project, i) => {
+            const Icon = project.icon;
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="group flex flex-col rounded-2xl bg-white border border-slate-200 p-7 hover:border-slate-300 hover:shadow-[0_20px_48px_-28px_rgba(15,23,42,0.3)] transition-all duration-300"
               >
-                {/* Icon - Top Right */}
-                <div className="absolute top-4 right-4 text-5xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 select-none">
-                  {project.icon}
-                </div>
-                
-                {/* Overlay gradient for text contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent" />
-                
-                <div className="relative z-10">
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                    <Icon size={22} />
+                  </div>
                   {project.featured && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-gray-900 text-xs font-bold mb-2 w-fit shadow-lg"
-                    >
-                      <Zap size={12} className="text-amber-500" />
+                    <span className="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-100">
                       Featured
-                    </motion.div>
+                    </span>
                   )}
-                  <h3 className="text-2xl font-black text-white drop-shadow-lg">{project.title}</h3>
                 </div>
-              </div>
 
-              {/* Content */}
-              <div className="p-6">
-                <p className="text-gray-700 text-sm leading-relaxed mb-4">
-                  {project.longDescription}
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  {project.category}
+                </p>
+                <h3 className="text-xl font-semibold text-slate-900 mb-3">{project.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+                  {project.description}
                 </p>
 
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 mb-5">
+                <div className="flex flex-wrap gap-1.5 mb-6">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-100 text-gray-700"
+                      className="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-600"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Actions */}
-                <div className="flex items-center gap-3">
-                  <motion.a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-md hover:shadow-lg hover:scale-105"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Github size={16} />
-                    GitHub
-                  </motion.a>
-                  <motion.a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg hover:scale-105"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+                {(isRealLink(project.githubUrl) || isRealLink(project.liveUrl)) && (
+                  <div className="flex items-center gap-5 pt-5 border-t border-slate-100 text-sm font-semibold">
+                    {isRealLink(project.githubUrl) && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-900"
+                      >
+                        <Github size={16} />
+                        Source
+                      </a>
+                    )}
+                    {isRealLink(project.liveUrl) && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700"
+                      >
+                        Live demo
+                        <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </motion.article>
+            );
+          })}
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="text-center mt-12"
-        >
-          <p className="text-gray-600 mb-4">
-            Want to see more of my work?
-          </p>
-          <motion.a
-            href="https://github.com/shivamottu"
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary inline-flex"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-sm font-semibold hover:border-slate-400 transition-colors"
           >
-            <Github size={18} />
-            View GitHub Profile
-          </motion.a>
-        </motion.div>
+            <Github size={17} />
+            More on GitHub
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-[#0A66C2] hover:bg-blue-50 transition-colors"
+          >
+            Recommendations on LinkedIn
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
     </section>
   );

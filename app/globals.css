@@ -10,18 +10,26 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply bg-white text-gray-900 transition-colors duration-300;
+    @apply bg-white text-slate-900;
+    text-rendering: optimizeLegibility;
   }
 
   * {
-    @apply border-blue-200;
+    @apply border-slate-200;
   }
 
   ::selection {
-    @apply bg-blue-500/20 text-blue-700;
+    @apply bg-blue-600/15 text-slate-900;
   }
 
   ::-webkit-scrollbar {
@@ -29,15 +37,15 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-blue-50;
+    @apply bg-slate-50;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-blue-300 rounded-full;
+    @apply bg-slate-300 rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-blue-500;
+    @apply bg-slate-400;
   }
 }
 
@@ -59,7 +67,7 @@
   }
 
   .section-padding {
-    @apply py-20 px-4 sm:px-6 lg:px-8;
+    @apply py-20 sm:py-24 px-4 sm:px-6 lg:px-8;
   }
 
   .container-max {

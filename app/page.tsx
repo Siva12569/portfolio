@@ -5,12 +5,10 @@ import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
-import { ParticleBackground } from "@/components/ui/ParticleBackground";
 
 export default function Home() {
   return (
     <>
-      <ParticleBackground />
       <Hero />
       <About />
       <Skills />
